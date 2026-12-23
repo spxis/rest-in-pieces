@@ -5,7 +5,7 @@ flowchart LR
   subgraph web["apps/web · React 19 + Vite 8"]
     UI[Playground] -->|fetch| API
   end
-  subgraph api["apps/api · Hono on Node 24"]
+  subgraph api["apps/api · Hono on Node 26"]
     API[Routes] --> SIM[Simulation<br/>delay · trickle · status · fail]
     SIM --> COL[Collection pipeline<br/>filter → sort → max → page]
     COL --> REL[Relations<br/>nested routes · expand]

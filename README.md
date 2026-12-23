@@ -5,7 +5,7 @@
 [![CI](https://github.com/spxis/rest-in-pieces/actions/workflows/ci.yml/badge.svg)](https://github.com/spxis/rest-in-pieces/actions/workflows/ci.yml)
 [![Pages](https://github.com/spxis/rest-in-pieces/actions/workflows/pages.yml/badge.svg)](https://spxis.github.io/rest-in-pieces/)
 [![npm](https://img.shields.io/npm/v/@johnmorrisdotca/rest-in-pieces)](https://www.npmjs.com/package/@johnmorrisdotca/rest-in-pieces)
-![Node 24](https://img.shields.io/badge/node-24_LTS-3c873a)
+![Node 26](https://img.shields.io/badge/node-26_LTS-3c873a)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6)
 <a href="https://spxis.github.io/rest-in-pieces/docs/api/main/index.html"><img alt="1206.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-1206.7%20kB-2f5d4a"></a>
 <a href="https://www.npmjs.com/package/@johnmorrisdotca/rest-in-pieces#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
