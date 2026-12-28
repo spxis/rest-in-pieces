@@ -91,15 +91,9 @@ export function RelationsControls({
       {expandable.length > 0 && (
         <fieldset className="expand-fieldset">
           <legend>{say('relations.expand')}</legend>
-          <div className="expand-options">
+          <div className="fam-seg">
             {expandable.map((path) => (
-              <button
-                type="button"
-                key={path}
-                className={config.expand.includes(path) ? 'format-option active' : 'format-option'}
-                aria-pressed={config.expand.includes(path)}
-                onClick={() => toggle(path)}
-              >
+              <button type="button" key={path} aria-pressed={config.expand.includes(path)} onClick={() => toggle(path)}>
                 {path}
               </button>
             ))}

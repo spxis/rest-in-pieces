@@ -120,20 +120,20 @@ export function SignInPanel({
       <div className="panel-actions">
         {auth.user ? (
           <>
-            <button type="button" className="quiet-button" disabled={auth.busy} onClick={() => void auth.checkMe()}>
+            <button type="button" className="fam-button" disabled={auth.busy} onClick={() => void auth.checkMe()}>
               <ShieldCheck size={14} /> {say('auth.checkMe')}
             </button>
-            <button type="button" className="quiet-button" disabled={auth.busy} onClick={() => void auth.refresh()}>
+            <button type="button" className="fam-button" disabled={auth.busy} onClick={() => void auth.refresh()}>
               <RefreshCw size={14} /> {say('auth.refresh')}
             </button>
-            <button type="button" className="quiet-button" disabled={auth.busy} onClick={() => void auth.signOut()}>
+            <button type="button" className="fam-button" disabled={auth.busy} onClick={() => void auth.signOut()}>
               <LogOut size={14} /> {say('auth.signOut')}
             </button>
           </>
         ) : (
           <button
             type="button"
-            className="quiet-button strong"
+            className="fam-button"
             disabled={auth.busy}
             onClick={() => void auth.signIn(account, lifetime, { seed: config.seed, locale: config.locale })}
           >

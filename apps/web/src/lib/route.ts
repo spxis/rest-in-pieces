@@ -1,24 +1,26 @@
-/** The pages the one-page app draws: the playground, and the use cases beside it. */
-export type View = 'playground' | 'use-cases';
+import { USE_CASES } from './useCases.ts';
+
+/** The front page's tabs, by the name in the address: `#examples`. */
+export type Tab = 'try' | 'examples' | 'more' | 'use';
+const TABS: readonly string[] = ['try', 'examples', 'more', 'use'];
 
 /** The query that opens the use cases anywhere the app is served from `/`, such as the npm package and Docker. */
-export const VIEW_PARAM = 'view';
-const USE_CASES = 'use-cases';
+const VIEW_PARAM = 'view';
+const USE_CASES_VIEW = 'use-cases';
+
+/** Whether a hash holds a shared playground setup, such as `#endpoint=users&limit=5`. */
+export const isSetupHash = (hash: string): boolean => hash.includes('=');
 
 /**
- * Which page an address asks for: `…/use-cases/` (the GitHub Pages copy) or `?view=use-cases`
- * (everywhere else, since the API serves the app at `/` alone). Anything else is the playground.
+ * The tab an address asks for when its hash is not the tab's own name, or null to leave the tabs alone.
+ * A shared setup opens the playground. One use case (`#sign-in`), `…/use-cases/` (the GitHub Pages copy) and
+ * `?view=use-cases` (everywhere else, since the API serves the app at `/` alone) open the examples.
  */
-export function viewFor(pathname: string, search: string): View {
-  if (new URLSearchParams(search).get(VIEW_PARAM) === USE_CASES) return 'use-cases';
+export function tabFor(pathname: string, search: string, hash: string): Tab | null {
+  const name = hash.replace(/^#/, '');
+  if (isSetupHash(name)) return 'try';
+  if (TABS.includes(name)) return null;
+  if (USE_CASES.some((useCase) => useCase.id === name)) return 'examples';
   const last = pathname.split('/').filter(Boolean).pop();
-  return last === USE_CASES ? 'use-cases' : 'playground';
+  return last === USE_CASES_VIEW || new URLSearchParams(search).get(VIEW_PARAM) === USE_CASES_VIEW ? 'examples' : null;
 }
-
-/** Where the use cases live: a folder of their own on GitHub Pages, a query on the app's own address elsewhere. */
-export function casesPageHref(onPages: boolean, pageBase: string): string {
-  return onPages ? `${pageBase}${USE_CASES}/` : `${pageBase}?${VIEW_PARAM}=${USE_CASES}`;
-}
-
-/** The playground's own address, from the use cases page. */
-export const playgroundHref = (pageBase: string): string => pageBase;

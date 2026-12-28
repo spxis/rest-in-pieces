@@ -2,13 +2,7 @@ import { execFileSync } from 'node:child_process';
 import react from '@vitejs/plugin-react';
 import { defaultClientConditions, defaultServerConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
-import {
-  FAMILY_SCRIPT,
-  familyFooter,
-  familyHead,
-  familyHeader,
-  familyUnreviewed,
-} from '../../scripts/family-template.mjs';
+import { familyHead, familyPage } from '../../scripts/family-page.ts';
 import { thirdPartyLicences } from '../../scripts/third-party-licences.mjs';
 import apiPackage from '../api/package.json' with { type: 'json' };
 
@@ -31,28 +25,18 @@ export default defineConfig(({ mode }) => ({
     react(),
     thirdPartyLicences({ title: 'Third-party licences of the playground' }),
     {
-      name: 'family-builder-frame',
+      name: 'family-page',
       transformIndexHtml(html: string) {
-        if (!html.includes('<!-- family:builderHead -->')) return html;
-        const parts: Record<string, string> = {
-          builderHead: familyHead({
-            id: 'rest-in-pieces',
-            title: 'REST in Pieces — Fake REST API data for testing · sample table builder',
-            description: 'Build a seeded sample-data table.',
-          }),
-          builderHeader: familyHeader({
-            id: 'rest-in-pieces',
-            links: [
-              { href: 'docs/index.html', say: 'pageDocs' },
-              { href: 'api.html', say: 'pageApi' },
-              { href: './', say: 'toGallery' },
-            ],
-          }),
-          unreviewed: familyUnreviewed({ id: 'rest-in-pieces' }),
-          footer: familyFooter({ id: 'rest-in-pieces' }),
-          script: `<script>${FAMILY_SCRIPT}</script>`,
-        };
-        return html.replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key] ?? '');
+        return familyPage(
+          html.replace('<!--family:head-->', () =>
+            familyHead({
+              id: 'rest-in-pieces',
+              title: 'REST in Pieces — Fake REST API data for testing · sample table builder',
+              description: 'Build a seeded sample-data table.',
+            }),
+          ),
+          { published: mode === 'pages', words: !html.includes('/src/embed/builder.js') },
+        );
       },
     },
   ],

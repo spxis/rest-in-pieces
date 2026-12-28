@@ -2,15 +2,7 @@ import type { USE_CASE_PHRASES } from './useCases.phrases.ts';
 
 /** Japanese for the use cases page, drafted, each with `back`: what it says, read back into English. */
 export const USE_CASE_JA: Record<keyof typeof USE_CASE_PHRASES, { text: string; back: string }> = {
-  'topbar.playground': { text: 'プレイグラウンド', back: 'Playground' },
-  'topbar.playgroundTitle': { text: 'リクエストを自由に組み立てて送信', back: 'Freely build and send requests' },
-  'uc.nav': { text: 'ユースケース', back: 'Use cases' },
-  'uc.navTitle': {
-    text: '11 の用途を、リクエストとライブアニメーション付きで紹介',
-    back: 'Eleven uses, shown with their requests and live animations',
-  },
   'uc.documentTitle': { text: 'ユースケース · REST in Pieces', back: 'Use cases · REST in Pieces' },
-  'uc.eyebrow': { text: 'ユースケース', back: 'Use cases' },
   'uc.title': { text: '使いどころ', back: 'Where to use it' },
   'uc.intro': {
     text: 'REST in Pieces でできる 11 の用途です。それぞれに、そのままコピーできるリクエストと短いアニメーションを載せています。アニメーションは録画ではありません。横に示したリクエストを実際に送信し、返ってきた内容を描いています。',
@@ -28,7 +20,6 @@ export const USE_CASE_JA: Record<keyof typeof USE_CASE_PHRASES, { text: string; 
     text: '以下のリクエストは、npx @johnmorrisdotca/rest-in-pieces が待ち受ける http://localhost:6800 向けに書かれています。',
     back: 'The requests below are written for http://localhost:6800, where npx @johnmorrisdotca/rest-in-pieces listens.',
   },
-  'uc.back': { text: 'プレイグラウンドに戻る', back: 'Back to the playground' },
   'uc.jump': { text: '用途へ移動', back: 'Jump to a use' },
   'uc.replay': { text: 'もう一度', back: 'Once more' },
   'uc.replayLabel': { text: 'アニメーションをもう一度再生：{title}', back: 'Play the animation once more: {title}' },

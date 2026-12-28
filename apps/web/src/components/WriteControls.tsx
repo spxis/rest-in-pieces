@@ -18,16 +18,10 @@ export function MethodPicker({
   const { say } = useSpeaker();
   if (methods.length < 2) return <span className="method-tag">{value}</span>;
   return (
-    <fieldset className="method-picker">
+    <fieldset className="fam-seg">
       <legend className="sr-only">{say('method.label')}</legend>
       {methods.map((method) => (
-        <button
-          type="button"
-          key={method}
-          className={value === method ? 'method-option active' : 'method-option'}
-          aria-pressed={value === method}
-          onClick={() => onChange(method)}
-        >
+        <button type="button" key={method} aria-pressed={value === method} onClick={() => onChange(method)}>
           {method}
         </button>
       ))}
@@ -74,7 +68,7 @@ export function WriteRequest({
         <div className="control body-control">
           <div className="body-label">
             <label htmlFor="write-body">{say('write.body')}</label>
-            <button type="button" className="small-command" onClick={onResetBody}>
+            <button type="button" className="fam-button" onClick={onResetBody}>
               <RotateCcw size={12} /> {say('write.sample')}
             </button>
           </div>

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.tsx';
@@ -196,19 +196,46 @@ describe('App', () => {
     expect(await screen.findByText(/could not be reached/)).toBeTruthy();
   });
 
-  it('switches the playground to Japanese and remembers the choice', async () => {
-    const user = userEvent.setup();
-    window.localStorage.clear();
+  it('follows the header to Japanese, and starts in the remembered language', async () => {
     render(
       <LocaleProvider initial="en">
         <App />
       </LocaleProvider>,
     );
-    await user.click(screen.getByRole('button', { name: '日本語' }));
+    act(() => void document.dispatchEvent(new CustomEvent('kazoku-languagechange', { detail: { lang: 'ja' } })));
     expect(screen.getByRole('button', { name: /リクエストを送信/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '日本語' }).getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.lang).toBe('ja');
-    expect(window.localStorage.getItem('rest-in-pieces:lang')).toBe('ja');
+    cleanup();
+    window.localStorage.setItem('rest-in-pieces.page.lang', 'ja');
+    render(
+      <LocaleProvider>
+        <App />
+      </LocaleProvider>,
+    );
+    expect(screen.getByRole('button', { name: /リクエストを送信/ })).toBeTruthy();
+    window.localStorage.clear();
+  });
+
+  it('loads a setup address opened on the same page, and keeps edits on the way back to it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const go = (address: string) =>
+      act(async () => {
+        window.location.hash = address;
+        await new Promise((done) => setTimeout(done, 20));
+      });
+    await go('#endpoint=users&limit=7');
+    expect(screen.getByTestId('request-snippet').textContent).toContain('/users?limit=7');
+    await go('#use');
+    expect(screen.getByTestId('request-snippet').textContent).toContain('/users?limit=7');
+    await user.click(screen.getByRole('tab', { name: /Countries/ }));
+    await act(async () => {
+      window.history.back();
+      await new Promise((done) => setTimeout(done, 50));
+    });
+    expect(window.location.hash).toBe('#endpoint=users&limit=7');
+    expect(screen.getByTestId('request-snippet').textContent).toContain('/countries');
+    window.history.replaceState(null, '', '/');
   });
 
   it('asks for Japanese data from the data locale control', async () => {
@@ -237,7 +264,7 @@ describe('App', () => {
       </LocaleProvider>,
     );
     expect(screen.getByTestId('request-snippet').textContent).toContain('locale=ja');
-    expect(screen.getByText('API プレイグラウンド', { selector: 'h1' })).toBeTruthy();
+    expect(screen.getByText('API プレイグラウンド', { selector: 'h2' })).toBeTruthy();
     // Locale names come from the runtime in the reader's language; the mix has a phrase of its own.
     expect(await screen.findByRole('option', { name: /ドイツ語/ })).toBeTruthy();
     expect(screen.getByRole('option', { name: 'グローバル（全ロケール混在）' })).toBeTruthy();

@@ -1,8 +1,8 @@
 // Measures each entry point of the package the way a bundler with code splitting would ship it, which is how a browser app
 // loads it: `eager` is the entry's own chunk and every chunk it imports statically, `later` is what only a dynamic `import()`
 // fetches: the app itself on the first request for `browser`, `msw`, `vite` and `element`, and for every entry the data it reads
-// on demand (the Kuni subdivisions, the address data, the groupings...). docs/bundle-size.json, written by the family's
-// docs-site.mjs, bundles without splitting, so it counts all of that as one file; this is the number a page pays up front.
+// on demand (the Kuni subdivisions, the address data, the groupings...). docs/bundle-size.json, written by
+// kazoku-docs-site, counts the entry's own file alone; this adds the chunks it shares and says what comes later.
 //
 //   node scripts/measure-size.mjs            measure and print
 //   node scripts/measure-size.mjs --write    write docs/bundle-size-split.json

@@ -22,7 +22,7 @@ export function CodeBlock({
         <span>{snippet.label}</span>
         <button
           type="button"
-          className="quiet-button"
+          className="fam-button"
           onClick={() => onCopy(snippet.code, key)}
           aria-label={say('uc.copy', { label: snippet.label })}
           data-testid={`uc-copy-${id}-${snippet.label}`}

@@ -55,7 +55,7 @@ function SchemaEditor({ setup }: { setup: SchemaSetup }) {
       <div className="control body-control">
         <div className="body-label">
           <label htmlFor="schema-text">{say('schema.label')}</label>
-          <button type="button" className="small-command" onClick={() => setup.onText(SAMPLE_SCHEMA)}>
+          <button type="button" className="fam-button" onClick={() => setup.onText(SAMPLE_SCHEMA)}>
             {say('write.sample')}
           </button>
         </div>
@@ -144,22 +144,16 @@ export function FieldsEditor({
           )}
         </div>
         {!schema?.on && (
-          <button type="button" className="small-command" onClick={add} disabled={fields.length >= MAX_FIELDS}>
+          <button type="button" className="fam-button" onClick={add} disabled={fields.length >= MAX_FIELDS}>
             <Plus size={14} /> {say('fields.add')}
           </button>
         )}
       </div>
       {schema && (
-        <fieldset className="method-picker schema-mode">
+        <fieldset className="fam-seg schema-mode">
           <legend className="sr-only">{say('schema.mode')}</legend>
           {([false, true] as const).map((on) => (
-            <button
-              type="button"
-              key={String(on)}
-              className={schema.on === on ? 'method-option active' : 'method-option'}
-              aria-pressed={schema.on === on}
-              onClick={() => schema.onMode(on)}
-            >
+            <button type="button" key={String(on)} aria-pressed={schema.on === on} onClick={() => schema.onMode(on)}>
               {say(on ? 'schema.modeSchema' : 'schema.modeFields')}
             </button>
           ))}
@@ -229,7 +223,7 @@ export function FieldsEditor({
             })()}
             <button
               type="button"
-              className="icon-button remove-field"
+              className="fam-button remove-field"
               title={say('fields.remove')}
               aria-label={say('fields.removeNamed', { name: field.name })}
               onClick={() => onChange(fields.filter((item) => item.id !== field.id))}

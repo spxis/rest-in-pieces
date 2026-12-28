@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage } from './header.helpers.ts';
 import { playAll, sidewaysOverflow, USE_CASE_IDS, watchErrors } from './use-cases.helpers.ts';
 
 // The published demo: the API runs inside the page, stateless until the session panel says otherwise.
@@ -70,9 +71,9 @@ test('plays the use cases from the API inside the tab, with nothing logged', asy
   page.on('request', (request) => requests.push(new URL(request.url()).pathname));
 
   await page.goto('./');
-  await page.getByRole('link', { name: /Use cases/ }).click();
-  await expect(page).toHaveURL(/\/rest-in-pieces\/use-cases\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'What it is for' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Examples' }).click();
+  await expect(page).toHaveURL(/\/rest-in-pieces\/#examples$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'What it is for' })).toBeVisible();
   await expect(page.getByTestId('uc-where')).toContainText('inside this page');
   for (const id of USE_CASE_IDS) await expect(page.getByTestId(`uc-${id}`)).toBeAttached();
   await playAll(page);
@@ -90,7 +91,7 @@ test('opens the use cases from its own address, in Japanese, on a phone', async 
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = watchErrors(page);
   await page.goto('use-cases/?lang=ja');
-  await expect(page.getByRole('heading', { level: 1, name: '使いどころ' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: '使いどころ' })).toBeVisible();
   await playAll(page);
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(errors).toEqual([]);
@@ -161,19 +162,75 @@ for (const width of [390, 1280]) {
   test(`the package family is grouped, translated and fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('./?lang=en');
-    const family = page.locator('.package-family');
-    await expect(family.locator('.package-family-group')).toHaveCount(8);
-    await expect(family.locator('a')).toHaveCount(32);
-    await expect(family.locator('strong').first()).toHaveText('Games — board');
+    const family = page.locator('footer .fam-kinds');
+    await expect(family.locator('section')).toHaveCount(7);
+    await expect(family.locator('li a')).toHaveCount(55);
+    await expect(family.locator('.fam-stat b').first()).toHaveText('Games');
     await expect(family.locator('a[aria-current="page"]')).toHaveText('REST in Pieces');
     await expect(family.locator('a[aria-current="page"]')).toHaveAttribute(
       'href',
       'https://spxis.github.io/rest-in-pieces/',
     );
-    await page.getByRole('button', { name: '日本語' }).click();
-    await expect(family.locator('strong').last()).toHaveText('開発ツール');
-    await expect(family.locator('a[aria-current="page"]')).toHaveAttribute('title', /フロントエンド/);
+    await expect(page.locator('footer')).toContainText('Country data: Unicode CLDR');
+    await chooseLanguage(page, 'ja');
+    await expect(family.locator('.fam-stat b').last()).toHaveText('開発ツール');
+    await expect(page.locator('footer')).toContainText('国のデータ：Unicode CLDR');
+    await expect(page.locator('header .slogan')).toHaveText('遅延もエラーも思いのままの、練習用API。');
     const sizes = await family.evaluate((element) => ({ scroll: element.scrollWidth, client: element.clientWidth }));
     expect(sizes.scroll).toBeLessThanOrEqual(sizes.client);
   });
 }
+
+test('addresses shared before open the same thing, and live beside the tabs', async ({ page }) => {
+  const snippet = page.getByTestId('request-snippet');
+  const selected = page.locator('.fam-site > .fam-tabs [aria-selected="true"]');
+  const setup = '#endpoint=users&limit=7&seed=3';
+
+  await page.goto(`./?lang=en${setup}`);
+  await expect(selected).toHaveText('Try it');
+  await expect(snippet).toContainText('/users?limit=7&seed=3');
+  await page.getByRole('tab', { name: 'Use it' }).click();
+  await expect(page).toHaveURL(/#use$/);
+  await page.goBack();
+  await expect(selected).toHaveText('Try it');
+  expect(new URL(page.url()).hash).toBe(setup);
+  await expect(snippet).toContainText('/users?limit=7&seed=3');
+
+  await page.goto('./use-cases/?lang=en#sign-in');
+  await expect(selected).toHaveText('Examples');
+  await expect(page.getByTestId('uc-sign-in')).toBeInViewport();
+  await expect(page).toHaveTitle('Use cases · REST in Pieces');
+  await page.getByTestId('uc-international').getByRole('link', { name: 'Open this setup in the playground' }).click();
+  await expect(selected).toHaveText('Try it');
+  await expect(snippet).toContainText('/users?limit=4&seed=7&locale=ja');
+
+  for (const [name, tab] of [
+    ['try', 'Try it'],
+    ['examples', 'Examples'],
+    ['use', 'Use it'],
+  ]) {
+    await page.goto('about:blank');
+    await page.goto(`./?lang=en#${name}`);
+    await expect(selected).toHaveText(tab as string);
+  }
+});
+
+test('every page of the site leads back from the use cases folder', async ({ page }) => {
+  await page.goto('./use-cases/?lang=en');
+  const links = await page
+    .locator('header nav a[data-say], #use a[href]')
+    .evaluateAll((all) => all.map((link) => (link as HTMLAnchorElement).href));
+  const own = [...new Set(links.filter((href) => href.startsWith(new URL('/', page.url()).href)))];
+  expect(own.length).toBeGreaterThan(7);
+  for (const href of own) {
+    expect(new URL(href).pathname).toMatch(/^\/rest-in-pieces\/(?!use-cases)/);
+    expect((await page.request.get(href)).ok(), href).toBe(true);
+  }
+  await expect(page.locator('footer img').first()).toHaveJSProperty('complete', true);
+  expect(
+    await page
+      .locator('footer img')
+      .first()
+      .evaluate((image) => (image as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+});

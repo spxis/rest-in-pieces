@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage, openMenu } from './header.helpers.ts';
 
 const snippet = (page: import('@playwright/test').Page) => page.getByTestId('request-snippet');
 
@@ -211,15 +212,22 @@ test('offers a scenario as a share link first', async ({ page, context }) => {
 
 test('links to the API reference, the fixtures, the static API, npm and the repository', async ({ page }) => {
   await expect(page).toHaveTitle('REST in Pieces — Fake REST API data for testing');
-  const links = page.getByRole('navigation', { name: 'Project links' });
-  await expect(links.getByRole('link', { name: 'API docs' })).toHaveAttribute('href', /\/docs$/);
-  await expect(links.getByRole('link', { name: 'Fixtures' })).toHaveAttribute('href', /\/fixtures\/index\.json$/);
-  await expect(links.getByRole('link', { name: 'Static API' })).toHaveAttribute('href', /\/api\/index\.json$/);
-  await expect(links.getByRole('link', { name: 'npm' })).toHaveAttribute(
+  await expect(page.locator('.api-status').getByRole('link', { name: 'API docs' })).toHaveAttribute('href', /\/docs$/);
+  const header = page.locator('header');
+  await header.locator('kazoku-menu[which="resources"] button.opener').click();
+  const resources = header.locator('kazoku-menu[which="resources"]');
+  await expect(resources.getByRole('link', { name: 'Ready-made files' })).toHaveAttribute(
+    'href',
+    /\/fixtures\/index\.json$/,
+  );
+  await expect(resources.getByRole('link', { name: 'Static API' })).toHaveAttribute('href', /\/api\/index\.json$/);
+  await page.keyboard.press('Escape');
+  await openMenu(page);
+  await expect(header.getByRole('link', { name: 'npm' })).toHaveAttribute(
     'href',
     'https://www.npmjs.com/package/@johnmorrisdotca/rest-in-pieces',
   );
-  await expect(links.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+  await expect(header.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/spxis/rest-in-pieces',
   );
@@ -227,8 +235,8 @@ test('links to the API reference, the fixtures, the static API, npm and the repo
 
 test('switches to Japanese and fetches Japanese data', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: '日本語' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('API プレイグラウンド');
+  await chooseLanguage(page, 'ja');
+  await expect(page.locator('#try').getByRole('heading', { level: 2 })).toHaveText('API プレイグラウンド');
   await page.getByRole('combobox', { name: 'データのロケール' }).selectOption('ja');
   await expect(page.getByTestId('request-snippet')).toContainText('locale=ja');
   await page.getByRole('button', { name: /リクエストを送信/ }).click();
@@ -236,7 +244,8 @@ test('switches to Japanese and fetches Japanese data', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: 'nameKana' })).toBeVisible();
 
   await page.reload();
-  await expect(page.getByRole('button', { name: '日本語' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('#try').getByRole('heading', { level: 2 })).toHaveText('API プレイグラウンド');
 });
 
 test('listens to a stream from the real API, and resumes one that was cut', async ({ page }) => {

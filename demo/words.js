@@ -1,19 +1,6 @@
 // The demo pages' words, in English and Japanese. Code, option names and addresses are never translated.
 export const WORDS = {
   en: {
-    siteName: 'REST in Pieces',
-    navPlayground: 'Playground',
-    navBuilder: 'Setup builder',
-    navDocs: 'Docs',
-    navApi: 'SDK reference',
-    skip: 'Skip to the content',
-    siteNav: 'Site',
-    langLabel: 'Language',
-    themeLabel: 'Theme',
-    themeAuto: 'System',
-    themeLight: 'Light',
-    themeDark: 'Dark',
-
     indexTitle: 'Demo pages',
     indexPitch:
       'Seeded fake data for building and testing a frontend. Try it in the playground, build the command or code for your setup, or read the public files with nothing installed.',
@@ -163,19 +150,6 @@ export const WORDS = {
     offlineDoc: 'The offline generator',
   },
   ja: {
-    siteName: 'REST in Pieces',
-    navPlayground: 'プレイグラウンド',
-    navBuilder: 'セットアップビルダー',
-    navDocs: 'ドキュメント',
-    navApi: 'SDKリファレンス',
-    skip: '本文へ移動',
-    siteNav: 'サイト',
-    langLabel: '言語',
-    themeLabel: 'テーマ',
-    themeAuto: 'システム',
-    themeLight: 'ライト',
-    themeDark: 'ダーク',
-
     indexTitle: 'デモページ',
     indexPitch:
       'フロントエンドの開発とテストに使える、シード値で再現できるダミーデータです。プレイグラウンドで試す、自分の環境に合うコマンドやコードを作る、インストール不要で公開ファイルを読む、といった使い方ができます。',

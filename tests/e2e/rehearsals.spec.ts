@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
+import { chooseLanguage, openMenu } from './header.helpers.ts';
 
 // The second API the config starts, which keeps writes until POST /reset.
 const SESSION_API = `http://127.0.0.1:${process.env.E2E_SESSION_PORT ?? '6822'}`;
@@ -155,21 +156,23 @@ test('copies the request as axios, openapi-fetch, MSW and Vite', async ({ page }
 
 test('switches between the system, light and dark colours, and remembers', async ({ page }) => {
   const html = page.locator('html');
-  const theme = page.locator('.theme-switch');
+  const theme = (name: string) => page.locator(`kazoku-theme-switch button[data-v="${name}"]`);
   await expect(html).not.toHaveAttribute('data-theme');
-  await theme.click();
+  await openMenu(page);
+  await theme('light').click();
   await expect(html).toHaveAttribute('data-theme', 'light');
-  await theme.click();
+  await theme('dark').click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(14, 19, 16)');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(20, 22, 20)');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  await theme.click();
+  await openMenu(page);
+  await theme('auto').click();
   await expect(html).not.toHaveAttribute('data-theme');
 });
 
 test('the new panels speak Japanese', async ({ page }) => {
-  await page.getByRole('button', { name: '日本語' }).click();
+  await chooseLanguage(page, 'ja');
   await expect(page.getByTestId('sign-in-tab')).toContainText('サインイン（模擬認証）');
   await expect(page.getByTestId('session-tab')).toContainText('セッション');
   await page.getByTestId('session-tab').click();
@@ -205,7 +208,7 @@ test('the rehearsal controls are tabs, one panel at a time, not folds stacked in
   await page.getByTestId('sign-in-tab').click();
   await expect(page.getByTestId('sign-in-panel')).toBeVisible();
   await expect(page.getByTestId('simulation-panel')).toHaveCount(0);
-  await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', /sign-in-tab$/);
+  await expect(page.locator('#try').getByRole('tabpanel')).toHaveAttribute('aria-labelledby', /sign-in-tab$/);
 
   // Arrow keys move between them, wrapping at the ends, and Home and End jump.
   await page.getByTestId('sign-in-tab').focus();

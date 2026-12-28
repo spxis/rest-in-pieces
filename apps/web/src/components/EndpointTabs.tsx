@@ -88,7 +88,7 @@ export function EndpointTabs({
           <button
             type="button"
             key={name}
-            className={value === name ? 'endpoint-tab active' : 'endpoint-tab'}
+            className="endpoint-tab"
             onClick={() => onChange(name)}
             role="tab"
             aria-selected={value === name}

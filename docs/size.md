@@ -2,13 +2,13 @@
 
 What REST in Pieces weighs depends on how you use it. This page has the numbers and says what each one counts. They are measured by `pnpm size` (the badge in the README) and `pnpm --dir apps/api size:split`, recorded in `apps/api/docs/bundle-size.json` and `apps/api/docs/bundle-size-split.json`, and checked by tests.
 
-## The badge: one file per entry
+## The badge: the entry's own file
 
-The README badge bundles each entry point into one file, minified for ES2020 and gzipped at level 9, with Node built-ins external. That counts the Kuni subdivisions, the address data and the groupings, which the package loads only when a request reads them, as part of the entry. It is 1,207 kB gzipped for the main entry. It is not the installed tarball or what a browser downloads.
+The README badge bundles each entry point with code splitting, minified for ES2020 and gzipped at level 9, with Node built-ins external, and counts the entry's own file: 704 kB gzipped for the main entry, before the chunks it shares. The Kuni subdivisions, the address data and the groupings load only when a request reads them, so they are not in it. It is not the installed tarball or what a browser downloads.
 
 ## With code splitting: what loads up front
 
-`pnpm --dir apps/api size:split` bundles with code splitting and adds each chunk's own gzip, which is a little more than the one-file figure in total. `eager` is what the import loads; `later` is fetched by a dynamic `import()`.
+`pnpm --dir apps/api size:split` bundles with code splitting and adds each shared chunk's own gzip, so its figures are a little higher than the badge. `eager` is what the import loads; `later` is fetched by a dynamic `import()`.
 
 | Entry | Loads with the import (gzipped) | Fetched later (gzipped) |
 | ----- | ------------------------------- | ----------------------- |

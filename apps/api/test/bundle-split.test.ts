@@ -6,13 +6,15 @@ type Split = { measured: string; entries: Record<string, { eager: Part; later: P
 
 const split = JSON.parse(readFileSync(new URL('../docs/bundle-size-split.json', import.meta.url), 'utf8')) as Split;
 const whole = JSON.parse(readFileSync(new URL('../docs/bundle-size.json', import.meta.url), 'utf8')) as {
-  entries: Record<string, Part>;
+  entries: Record<string, Part & { chunks?: Part }>;
 };
+/** Everything an entry can load: its own file and all its chunks. */
+const wholeGzip = (key: string) => (whole.entries[key]?.gzip ?? 0) + (whole.entries[key]?.chunks?.gzip ?? 0);
 const readme = readFileSync(new URL('../../../README.md', import.meta.url), 'utf8');
 const page = readFileSync(new URL('../../../docs/size.md', import.meta.url), 'utf8');
 
 describe('the size with code splitting', () => {
-  it('measures every entry the one-file size does, and says what splitting leaves out of the first download', () => {
+  it('measures every entry the badge size does, and says what splitting leaves out of the first download', () => {
     expect(Object.keys(split.entries).sort()).toEqual(
       Object.keys(whole.entries)
         .filter((key) => key in split.entries)
@@ -24,15 +26,15 @@ describe('the size with code splitting', () => {
     expect(split.measured).toMatch(/with splitting/);
     for (const [key, one] of Object.entries(split.entries)) {
       expect(one.eager.gzip, key).toBeGreaterThan(0);
-      // A chunk is gzipped on its own, so a one-chunk entry may differ from the one-file figure by a few bytes.
-      expect(one.eager.gzip, key).toBeLessThanOrEqual((whole.entries[key]?.gzip ?? 0) * 1.02);
+      // A chunk is gzipped on its own, so a one-chunk entry may differ from the whole by a few bytes.
+      expect(one.eager.gzip, key).toBeLessThanOrEqual(wholeGzip(key) * 1.02);
     }
   });
 
   it('shows /core as most of the weight eager and the data later, and the in-page entries as small shims', () => {
     const core = split.entries['./core'];
     expect(core?.later.gzip).toBeGreaterThan(300_000);
-    expect(core?.eager.gzip).toBeLessThan(whole.entries['./core']?.gzip ?? 0);
+    expect(core?.eager.gzip).toBeLessThan(wholeGzip('./core'));
     for (const key of ['./browser', './msw', './element'])
       expect(split.entries[key]?.eager.gzip, key).toBeLessThan(10_000);
   });

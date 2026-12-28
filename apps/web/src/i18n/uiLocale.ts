@@ -1,7 +1,8 @@
 import type { UiLocale } from './speaker.ts';
 
 export const LANG_PARAM = 'lang';
-export const LANG_STORAGE_KEY = 'rest-in-pieces:lang';
+/** Where the family's language picker keeps the reader's choice. */
+export const LANG_STORAGE_KEY = 'rest-in-pieces.page.lang';
 
 const asLocale = (value: string | null | undefined): UiLocale | null =>
   value === 'en' || value === 'ja' ? value : null;
@@ -36,13 +37,5 @@ export function readStoredLocale(): string | null {
     return window.localStorage.getItem(LANG_STORAGE_KEY);
   } catch {
     return null;
-  }
-}
-
-export function storeLocale(locale: UiLocale) {
-  try {
-    window.localStorage.setItem(LANG_STORAGE_KEY, locale);
-  } catch {
-    // Private windows can refuse storage; the choice then lasts for this visit only.
   }
 }

@@ -67,7 +67,7 @@ export function SessionPanel({ session }: { session: SessionState }) {
             })}
           </p>
           <div className="panel-actions">
-            <button type="button" className="quiet-button strong" onClick={() => void session.reset()}>
+            <button type="button" className="fam-button" onClick={() => void session.reset()}>
               <RotateCcw size={14} /> {say('session.reset')}
             </button>
           </div>

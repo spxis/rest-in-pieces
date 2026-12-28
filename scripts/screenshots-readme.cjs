@@ -39,8 +39,8 @@ async function thumbnail(browser) {
       reducedMotion: 'reduce',
     });
     await context.addInitScript((scheme) => {
-      localStorage.setItem('rest-in-pieces:theme', scheme);
-      localStorage.setItem('rest-in-pieces:ui-locale', 'en');
+      localStorage.setItem('johnmorrisdotca.theme', scheme);
+      localStorage.setItem('rest-in-pieces.page.lang', 'en');
     }, scheme);
     const page = await context.newPage();
     await page.goto(base);
@@ -109,8 +109,8 @@ async function thumbnail(browser) {
           reducedMotion: 'reduce',
         });
         await context.addInitScript((scheme) => {
-          localStorage.setItem('rest-in-pieces:theme', scheme);
-          localStorage.setItem('rest-in-pieces:ui-locale', 'en');
+          localStorage.setItem('johnmorrisdotca.theme', scheme);
+          localStorage.setItem('rest-in-pieces.page.lang', 'en');
         }, scheme);
         const page = await context.newPage();
         if (subject === 'builder') {

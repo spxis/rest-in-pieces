@@ -269,7 +269,7 @@ export function SearchAndFilters({
             />
             <button
               type="button"
-              className="icon-button"
+              className="fam-button"
               aria-label={say('filter.remove')}
               title={say('filter.remove')}
               onClick={() => onChange({ filters: config.filters.filter((item) => item.id !== filter.id) })}
@@ -279,7 +279,7 @@ export function SearchAndFilters({
           </div>
         ))}
       </div>
-      <button type="button" className="small-command add-filter" onClick={add} disabled={config.filters.length >= 20}>
+      <button type="button" className="fam-button add-filter" onClick={add} disabled={config.filters.length >= 20}>
         <Plus size={14} /> {say('filter.add')}
       </button>
     </div>

@@ -1,31 +1,29 @@
+import '@johnmorrisdotca/kazoku-ui/family.css';
+import './builder.css';
+import '@johnmorrisdotca/kazoku-ui/menu/define';
+import '@johnmorrisdotca/kazoku-ui/language-picker/define';
+import '@johnmorrisdotca/kazoku-ui/theme-switch/define';
+import '@johnmorrisdotca/kazoku-ui/page-frame/define';
 import { REST_TABLE_APP_KEYS, REST_TABLE_OPTION_KEYS, RestTable } from '@johnmorrisdotca/rest-in-pieces/element';
 import '@johnmorrisdotca/rest-in-pieces/element/define';
-import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from '../../../../scripts/family-template.mjs';
+import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from '@johnmorrisdotca/kazoku-ui/family-template';
 import pkg from '../../../api/package.json';
 import { TABLE_LOCALES, TABLE_RESOURCES } from './config.js';
 
 const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
-    pageDocs: 'Docs',
-    pageApi: 'API',
+    ...globalThis.pageWords.en,
     pitch: 'Choose a dataset and seed, preview a local sample table and copy the embed code.',
-    name: 'REST in Pieces serves repeatable test data.',
-    nameLink: 'About the package',
     foot: 'The native API runs locally; frame events contain metadata only.',
-    toGallery: 'The playground',
     makerTable: 'A sample-data table',
     makerTableSays: 'Seeded data from the same API used by the playground.',
   },
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
-    pageDocs: 'ドキュメント',
-    pageApi: 'API',
+    ...globalThis.pageWords.ja,
     pitch: 'データセットとシードを選び、サンプルの表をプレビューで確認して、埋め込むコードをコピーできます。',
-    name: 'REST in Piecesは、再現できるテストデータを返します。',
-    nameLink: 'パッケージについて',
     foot: 'APIはこのページ内で動きます。埋め込みのイベントにはメタデータだけが入ります。',
-    toGallery: 'プレイグラウンド',
     makerTable: 'サンプルデータの表',
     makerTableSays: 'プレイグラウンドと同じAPIを使い、シードからデータを作ります。',
   },
@@ -103,20 +101,12 @@ for (const key of REST_TABLE_APP_KEYS)
 for (const key of REST_TABLE_OPTION_KEYS)
   leftOut[`options.${key}`] = 'Native app, arbitrary queries and callbacks belong to trusted host options.';
 let mounted;
-const updateDocs = (lang) => {
-  const link = document.querySelector('[data-say="pageDocs"]');
-  if (link) link.setAttribute('href', lang === 'ja' ? 'docs/ja/index.html' : 'docs/index.html');
-};
 const page = globalThis.familyLanguage({
     id: 'rest-in-pieces',
     words,
-    onChange: (lang) => {
-      mounted?.draw();
-      updateDocs(lang);
-    },
+    onChange: () => mounted?.draw(),
   }),
   heights = {};
-updateDocs(page.lang);
 const key = (settings) => JSON.stringify(settings);
 const builder = familyEmbedBuilder({
   id: 'rest-in-pieces',

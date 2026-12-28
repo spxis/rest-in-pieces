@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f1f4ee" />
+    <meta name="theme-color" content="#2f5d4a" />
     <meta name="description" content="A fake REST API with repeatable, seeded data for building frontends: tables, paging, filters, loading and error states. Try it in your browser, with no install." />
     <meta property="og:title" content="REST in Pieces — Fake REST API data for testing" />
     <meta property="og:description" content="A fake REST API with repeatable, seeded data for building frontends: tables, paging, filters, loading and error states. Try it in your browser, with no install." />
@@ -12,7 +12,33 @@
     <title>REST in Pieces — Fake REST API data for testing</title>
   </head>
   <body>
-    <div id="root"></div>
+    <main>
+      <!--family:header-->
+      <!--family:tabs-->
+      <!--tab:try-->
+      <div id="root"></div>
+      <!--tab:examples-->
+      <div id="examples-root"></div>
+      <!--tab:use-->
+      <!--family:install-->
+      <h2 data-text-en="Run it on your computer" data-text-ja="パソコンで動かす">Run it on your computer</h2>
+      <p class="fam-install"><code>npx @johnmorrisdotca/rest-in-pieces</code><button type="button" class="fam-button" data-family-copy="npx @johnmorrisdotca/rest-in-pieces" data-text-en="Copy" data-text-ja="コピー">Copy</button></p>
+      <p class="fam-install"><code>docker run --rm -p 6800:6800 ghcr.io/spxis/rest-in-pieces</code><button type="button" class="fam-button" data-family-copy="docker run --rm -p 6800:6800 ghcr.io/spxis/rest-in-pieces" data-text-en="Copy" data-text-ja="コピー">Copy</button></p>
+      <h2 data-text-en="More to open" data-text-ja="ほかのページ">More to open</h2>
+      <dl class="fam-facts">
+        <div><dt><a href="%ROOT%demo/builder.html" data-text-en="Setup builder" data-text-ja="セットアップビルダー">Setup builder</a></dt><dd data-text-en="Choose how you run it and copy the command or code." data-text-ja="動かし方を選び、コマンドやコードをコピーできます。">Choose how you run it and copy the command or code.</dd></div>
+        <div><dt><a href="builder.html" data-text-en="Embed builder" data-text-ja="埋め込みを作る">Embed builder</a></dt><dd data-text-en="Put a table of sample data on your own page." data-text-ja="サンプルデータの表を自分のページに入れられます。">Put a table of sample data on your own page.</dd></div>
+        <div><dt><a href="%HTTP%" data-text-en="HTTP requests" data-text-ja="HTTPリクエスト">HTTP requests</a></dt><dd data-text-en="Every address the API answers, with its options." data-text-ja="APIのすべてのアドレスと、使える設定の一覧です。">Every address the API answers, with its options.</dd></div>
+        <div><dt><a href="%ROOT%demo/" data-text-en="Demo pages" data-text-ja="デモページ">Demo pages</a></dt><dd data-text-en="Read the public files one page at a time." data-text-ja="公開しているファイルを1ページずつ読めます。">Read the public files one page at a time.</dd></div>
+        <div><dt><a href="%ROOT%fixtures/index.json" data-text-en="Ready-made files" data-text-ja="作成済みのファイル">Ready-made files</a></dt><dd data-text-en="JSON and CSV answers to fetch from anywhere." data-text-ja="どこからでも読み込めるJSONとCSVです。">JSON and CSV answers to fetch from anywhere.</dd></div>
+        <div><dt><a href="%ROOT%api/index.json" data-text-en="Static API" data-text-ja="静的API">Static API</a></dt><dd data-text-en="Plain JSON at fixed addresses, with no key." data-text-ja="決まったアドレスで読めるJSONです。キーは要りません。">Plain JSON at fixed addresses, with no key.</dd></div>
+        <div><dt><a href="%ROOT%collections/rest-in-pieces.postman_collection.json" data-text-en="Postman collection" data-text-ja="Postmanコレクション">Postman collection</a></dt><dd data-text-en="The same requests, ready to import into Postman." data-text-ja="同じリクエストをPostmanに読み込めます。">The same requests, ready to import into Postman.</dd></div>
+      </dl>
+      <!--/family:tabs-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

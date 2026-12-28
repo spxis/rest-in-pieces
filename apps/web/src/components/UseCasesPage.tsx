@@ -1,13 +1,11 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { type ReactNode, useEffect } from 'react';
 import { useCopy } from '../hooks/useCopy.ts';
 import { useSpeaker } from '../i18n/LocaleProvider.tsx';
 import { configToHash, defaultConfig } from '../lib/config.ts';
 import { IN_BROWSER } from '../lib/inBrowserApi.ts';
-import { playgroundHref } from '../lib/route.ts';
 import { caseApiBase } from '../lib/useCaseApi.ts';
 import { USE_CASES, type UseCase } from '../lib/useCases.ts';
-import { Topbar } from './Topbar.tsx';
 import { CodeBlock } from './useCases/CodeBlock.tsx';
 import { FrontEndScene } from './useCases/FrontEndScene.tsx';
 import { InternationalScene } from './useCases/InternationalScene.tsx';
@@ -36,10 +34,12 @@ const SCENES: Record<string, (props: { id: string; title: string }) => ReactNode
   'places-pickers': PlacesScene,
 };
 
+const pageTitle = document.title;
+
 function tryItHref(useCase: UseCase): string | null {
   if (!useCase.playground) return null;
   const base = caseApiBase();
-  return `${playgroundHref(import.meta.env.BASE_URL)}#${configToHash({ ...defaultConfig(base), ...useCase.playground, apiBase: base })}`;
+  return `${import.meta.env.BASE_URL}#${configToHash({ ...defaultConfig(base), ...useCase.playground, apiBase: base })}`;
 }
 
 function Card({
@@ -60,15 +60,15 @@ function Card({
   const href = tryItHref(useCase);
   return (
     <article className="uc-card" id={useCase.id} aria-labelledby={heading} data-testid={`uc-${useCase.id}`}>
-      <header className="uc-card-head">
+      <div className="uc-card-head">
         <span className="uc-number" aria-hidden="true">
           {String(index + 1).padStart(2, '0')}
         </span>
         <div>
-          <h2 id={heading}>{title}</h2>
+          <h3 id={heading}>{title}</h3>
           <p className="uc-problem">{say(useCase.problem)}</p>
         </div>
-      </header>
+      </div>
       <div className="uc-card-body">
         <div className="uc-illustration">
           {Scene && <Scene id={useCase.id} title={title} />}
@@ -79,7 +79,7 @@ function Card({
             <CodeBlock key={snippet.label} id={useCase.id} snippet={snippet} copied={copied} onCopy={onCopy} />
           ))}
           {href && (
-            <a className="uc-try" href={href}>
+            <a className="fam-button uc-try" href={href}>
               <ExternalLink size={14} aria-hidden="true" />
               {say('uc.try')}
             </a>
@@ -97,27 +97,30 @@ export default function UseCasesPage() {
   const base = caseApiBase();
 
   useEffect(() => {
-    document.title = say('uc.documentTitle');
+    const name = () => {
+      const open = document.getElementById('examples')?.hidden !== true;
+      document.title = open ? say('uc.documentTitle') : pageTitle;
+    };
+    name();
+    document.addEventListener('family-tab', name);
+    return () => document.removeEventListener('family-tab', name);
   }, [say]);
+
+  // The address may name one use case (`#sign-in`), which is not on the page until now.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (USE_CASES.some((useCase) => `#${useCase.id}` === hash)) document.querySelector(hash)?.scrollIntoView();
+  }, []);
 
   return (
     <div className="app-shell">
-      <Topbar apiBase={base} online={null} view="use-cases" />
-      <main className="workspace uc-page">
+      <div className="uc-page">
         <section className="uc-intro">
-          <p className="eyebrow">
-            <span>{say('uc.eyebrow')}</span>
-            <span className="eyebrow-line" />
-          </p>
-          <h1>{say('uc.title')}</h1>
-          <p className="intro">{say('uc.intro')}</p>
+          <h2>{say('uc.title')}</h2>
+          <p className="page-lede">{say('uc.intro')}</p>
           <p className="uc-where" data-testid="uc-where">
             {IN_BROWSER ? say('uc.whereTab') : say('uc.whereServer', { base })} {say('uc.baseNote')}
           </p>
-          <a className="uc-back" href={playgroundHref(import.meta.env.BASE_URL)}>
-            <ArrowLeft size={14} aria-hidden="true" />
-            {say('uc.back')}
-          </a>
           <nav className="uc-jump" aria-label={say('uc.jump')}>
             <ol>
               {USE_CASES.map((useCase, index) => (
@@ -136,7 +139,7 @@ export default function UseCasesPage() {
         {USE_CASES.map((useCase, index) => (
           <Card key={useCase.id} useCase={useCase} index={index} copied={copied} onCopy={copy} />
         ))}
-      </main>
+      </div>
     </div>
   );
 }

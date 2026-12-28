@@ -1,25 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { casesPageHref, playgroundHref, viewFor } from './route.ts';
+import { isSetupHash, tabFor } from './route.ts';
 
-describe('which page an address asks for', () => {
-  it('opens the use cases from a folder or from a query', () => {
-    expect(viewFor('/rest-in-pieces/use-cases/', '')).toBe('use-cases');
-    expect(viewFor('/rest-in-pieces/use-cases', '')).toBe('use-cases');
-    expect(viewFor('/', '?view=use-cases')).toBe('use-cases');
-    expect(viewFor('/', '?lang=ja&view=use-cases')).toBe('use-cases');
+describe('which tab an address asks for', () => {
+  it('opens the examples from a folder or from a query', () => {
+    expect(tabFor('/rest-in-pieces/use-cases/', '', '')).toBe('examples');
+    expect(tabFor('/rest-in-pieces/use-cases', '', '')).toBe('examples');
+    expect(tabFor('/', '?view=use-cases', '')).toBe('examples');
+    expect(tabFor('/', '?lang=ja&view=use-cases', '')).toBe('examples');
   });
 
-  it('draws the playground for everything else', () => {
-    expect(viewFor('/', '')).toBe('playground');
-    expect(viewFor('/rest-in-pieces/', '')).toBe('playground');
-    expect(viewFor('/', '?view=other')).toBe('playground');
-    expect(viewFor('/use-cases/extra', '')).toBe('playground');
+  it('opens the examples at one use case, wherever it is asked for', () => {
+    expect(tabFor('/rest-in-pieces/use-cases/', '', '#sign-in')).toBe('examples');
+    expect(tabFor('/', '?view=use-cases', '#seed-database')).toBe('examples');
+    expect(tabFor('/rest-in-pieces/', '', '#sign-in')).toBe('examples');
   });
 
-  it('writes the address each build can answer', () => {
-    expect(casesPageHref(true, '/rest-in-pieces/')).toBe('/rest-in-pieces/use-cases/');
-    expect(casesPageHref(false, '/')).toBe('/?view=use-cases');
-    expect(viewFor(casesPageHref(true, '/rest-in-pieces/'), '')).toBe('use-cases');
-    expect(playgroundHref('/rest-in-pieces/')).toBe('/rest-in-pieces/');
+  it('leaves the playground open for everything else', () => {
+    expect(tabFor('/', '', '')).toBeNull();
+    expect(tabFor('/rest-in-pieces/', '', '')).toBeNull();
+    expect(tabFor('/', '?view=other', '')).toBeNull();
+    expect(tabFor('/use-cases/extra', '', '')).toBeNull();
+    expect(tabFor('/', '', '#something')).toBeNull();
+  });
+
+  it('opens the playground for a shared setup, and never takes a tab for one', () => {
+    expect(isSetupHash('#endpoint=users&limit=5')).toBe(true);
+    expect(tabFor('/', '', '#endpoint=users&limit=5')).toBe('try');
+    expect(tabFor('/rest-in-pieces/use-cases/', '', '#endpoint=users')).toBe('try');
+    for (const tab of ['#try', '#examples', '#more', '#use']) {
+      expect(isSetupHash(tab)).toBe(false);
+      expect(tabFor('/rest-in-pieces/use-cases/', '', tab)).toBeNull();
+    }
   });
 });

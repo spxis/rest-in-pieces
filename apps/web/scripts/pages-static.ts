@@ -26,11 +26,14 @@ for (const [path, file] of [
 }
 
 // The use cases are the same app opened from a folder of their own, so `/use-cases/` has its own address to link to.
-// Its scripts and styles are absolute paths under the site's base, so the page is a copy of the playground's.
+// Its scripts and styles are absolute paths under the site's base; its links to the site's own pages go up one folder.
 mkdirSync(new URL('../dist-pages/use-cases/', import.meta.url), { recursive: true });
-copyFileSync(
-  new URL('../dist-pages/index.html', import.meta.url),
+writeFileSync(
   new URL('../dist-pages/use-cases/index.html', import.meta.url),
+  readFileSync(new URL('../dist-pages/index.html', import.meta.url), 'utf8').replace(
+    /(href|src)="(?=(?:docs|api|fixtures|collections|demo|cards)\/|(?:api|builder)\.html)/g,
+    '$1="../',
+  ),
 );
 console.log('Wrote the use cases page at use-cases/index.html');
 
@@ -59,22 +62,3 @@ copyFileSync(
   `${collections}${postman}`,
 );
 console.log(`Wrote ${collections}${postman}`);
-
-// Shared-family frame surrounds the builder; its module uses the same element as the published entry.
-const family = await import('../../../scripts/family-template.mjs');
-const builderPath = new URL('../dist-pages/builder.html', import.meta.url);
-const parts: Record<string, string> = {
-  builderHead: family.familyHead({
-    id: 'rest-in-pieces',
-    title: 'REST in Pieces · sample table builder',
-    description: 'Build a seeded sample-data table.',
-  }),
-  builderHeader: family.familyHeader({ id: 'rest-in-pieces', links: [{ href: './', say: 'toGallery' }] }),
-  unreviewed: family.familyUnreviewed({ id: 'rest-in-pieces' }),
-  footer: family.familyFooter({ id: 'rest-in-pieces' }),
-  script: `<script>${family.FAMILY_SCRIPT}</script>`,
-};
-writeFileSync(
-  builderPath,
-  readFileSync(builderPath, 'utf8').replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key] ?? ''),
-);

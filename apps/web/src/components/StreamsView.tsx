@@ -89,7 +89,7 @@ export function StreamsView({
         <div className="section-bar">
           <div className="section-title">
             <span className="step-number">01</span>
-            <h2>{say('stream.heading')}</h2>
+            <h3>{say('stream.heading')}</h3>
           </div>
         </div>
         {tabs}
@@ -168,11 +168,11 @@ export function StreamsView({
           <pre className="stream-code">
             <code>{snippets.curl}</code>
           </pre>
-          <button type="button" className="quiet-button" onClick={() => onCopy(snippets.javascript, 'stream-js')}>
+          <button type="button" className="fam-button" onClick={() => onCopy(snippets.javascript, 'stream-js')}>
             {copied === 'stream-js' ? <Check size={14} /> : <Copy size={14} />}{' '}
             {copied === 'stream-js' ? say('common.copied') : say('stream.copyJs')}
           </button>{' '}
-          <button type="button" className="quiet-button" onClick={() => onCopy(snippets.curl, 'stream-curl')}>
+          <button type="button" className="fam-button" onClick={() => onCopy(snippets.curl, 'stream-curl')}>
             {copied === 'stream-curl' ? <Check size={14} /> : <Copy size={14} />}{' '}
             {copied === 'stream-curl' ? say('common.copied') : say('stream.copyCurl')}
           </button>
@@ -180,13 +180,20 @@ export function StreamsView({
         </div>
         <div className="stream-actions">
           {busy ? (
-            <button type="button" className="send-button" onClick={listening.stop} data-testid="stream-stop">
+            <button
+              type="button"
+              className="fam-button send-button"
+              data-primary="true"
+              onClick={listening.stop}
+              data-testid="stream-stop"
+            >
               <Square size={16} /> {say('stream.stop')}
             </button>
           ) : (
             <button
               type="button"
-              className="send-button"
+              className="fam-button send-button"
+              data-primary="true"
               onClick={() => void listening.start(url)}
               data-testid="stream-start"
             >
@@ -196,7 +203,7 @@ export function StreamsView({
           {canResume && (
             <button
               type="button"
-              className="quiet-button strong"
+              className="fam-button"
               onClick={() => void listening.start(url, true)}
               data-testid="stream-resume"
             >
@@ -210,7 +217,7 @@ export function StreamsView({
         <div className="section-bar response-bar">
           <div className="section-title">
             <span className="step-number">02</span>
-            <h2>{say('stream.events')}</h2>
+            <h3>{say('stream.events')}</h3>
           </div>
           <span
             className={
