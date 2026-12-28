@@ -37,9 +37,9 @@
     "screenshots:readme": "node scripts/screenshots-readme.cjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "^2.6.12",
     "@johnmorrisdotca/kazoku-ui": "^2.1.3",
-    "@playwright/test": "^1.63.0",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }
