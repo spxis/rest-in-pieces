@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage, openMenu } from './header.helpers.ts';
 
 for (const width of [1200, 390]) {
   for (const language of ['en', 'ja'] as const) {
@@ -6,9 +7,12 @@ for (const width of [1200, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('./');
       await expect(page.getByText('IN-BROWSER API', { exact: true })).toBeVisible();
-      if (language === 'ja') await page.getByRole('button', { name: '日本語', exact: true }).click();
-      const docs = page.getByRole('link', { name: language === 'ja' ? 'ドキュメント' : 'Docs', exact: true });
-      await expect(docs).toHaveAttribute('href', `/rest-in-pieces/docs/${language === 'ja' ? 'ja/' : ''}index.html`);
+      if (language === 'ja') await chooseLanguage(page, 'ja');
+      if (width === 390) await openMenu(page);
+      const docs = page
+        .locator('header')
+        .getByRole('link', { name: language === 'ja' ? 'ドキュメント' : 'Docs', exact: true });
+      await expect(docs).toHaveAttribute('href', `docs/${language === 'ja' ? 'ja/' : ''}index.html`);
       const dimensions = await page.evaluate(() => [
         document.documentElement.scrollWidth,
         document.documentElement.clientWidth,
@@ -25,6 +29,7 @@ for (const width of [1200, 390]) {
       await expect(
         page.locator('a[href="https://github.com/spxis/rest-in-pieces/blob/main/apps/api/scripts/docs-openapi.ts"]'),
       ).toBeVisible();
+      if (width === 390) await openMenu(page);
       await page
         .locator('header')
         .getByRole('link', { name: language === 'ja' ? 'デモ' : 'Demo', exact: true })
@@ -38,12 +43,12 @@ for (const width of [1200, 390]) {
 
 test('the builder Docs link follows initial and live language', async ({ page }) => {
   await page.goto('./builder.html?lang=ja');
-  const docs = page.locator('[data-say="pageDocs"]');
+  const docs = page.locator('header nav > [data-say="pageDocs"]');
   await expect(docs).toHaveText('ドキュメント');
   await expect(docs).toHaveAttribute('href', 'docs/ja/index.html');
-  await page.locator('button[data-lang="en"]').click();
+  await chooseLanguage(page, 'en');
   await expect(docs).toHaveAttribute('href', 'docs/index.html');
-  await page.locator('button[data-lang="ja"]').click();
+  await chooseLanguage(page, 'ja');
   await docs.click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
 });

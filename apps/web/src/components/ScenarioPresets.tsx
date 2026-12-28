@@ -44,7 +44,7 @@ export function ScenarioPresets({
         </span>
         <button
           type="button"
-          className={fresh ? 'scenario-share fresh' : 'scenario-share'}
+          className={fresh ? 'fam-button scenario-share fresh' : 'fam-button scenario-share'}
           onClick={onShare}
           title={say('scenario.shareTitle')}
         >
@@ -56,6 +56,7 @@ export function ScenarioPresets({
         {scenarios.map((scenario) => (
           <button
             type="button"
+            className="fam-chip"
             key={scenario.id}
             onClick={() => apply(scenario.apply(config))}
             title={say(scenario.hint)}

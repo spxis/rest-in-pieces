@@ -4,6 +4,10 @@ Notable user-facing changes are recorded here. The project follows [Semantic Ver
 
 ## Unreleased
 
+### Changed
+
+- The public site has the family's shared header, tabs, buttons and footer: the playground, the use cases, the related tools and how to use the package are four tabs, and shared setup links and `/use-cases/` open what they did before.
+
 ## 3.4.0 - 2026-11-03
 
 ### Added

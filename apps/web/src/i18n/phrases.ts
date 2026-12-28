@@ -5,23 +5,12 @@ import { USE_CASE_PHRASES } from './useCases.phrases.ts';
  * `{name}` placeholders are filled by the speaker; a translation must keep the same ones.
  */
 export const PHRASES = {
-  'topbar.home': 'REST in Pieces home',
   'topbar.local': 'LOCAL API',
   'topbar.remote': 'REMOTE API',
   'topbar.inBrowser': 'IN-BROWSER API',
   'topbar.invalid': 'INVALID URL',
   'topbar.offline': 'Not reachable',
   'topbar.docs': 'API docs',
-  'topbar.reference': 'Docs',
-  'topbar.referenceTitle': 'SDK reference and guides',
-  'topbar.embed': 'Build an embed',
-  'topbar.links': 'Project links',
-  'topbar.fixtures': 'Fixtures',
-  'topbar.fixturesTitle': 'Ready-made JSON and CSV responses to fetch from anywhere',
-  'topbar.staticApi': 'Static API',
-  'topbar.staticApiTitle': 'Plain JSON files at fixed paths, with no install and no key, to fetch from anywhere',
-  'topbar.npmTitle': 'The rest-in-pieces package on npm',
-  'topbar.repoTitle': 'Source code on GitHub',
   'topbar.version': 'Version {version}',
   'topbar.versionCommit': 'Version {version}, built from commit {commit}',
   'stream.heading': 'Listen to a stream',
@@ -60,9 +49,7 @@ export const PHRASES = {
   'stream.about.metrics':
     'Server metrics ticking in: CPU, memory, traffic, latency and errors, with an incident now and then.',
   'stream.about.logs': 'Log lines arriving: a tail, with levels, services and the odd error.',
-  'language.label': 'Language',
 
-  'app.eyebrow': 'DEVELOPER TOOL',
   'app.title': 'API Playground',
   'app.intro': 'Shape a request. See exactly what comes back.',
   'app.apiBase': 'API BASE URL',
@@ -70,8 +57,6 @@ export const PHRASES = {
   'app.build': 'Build request',
   'app.send': 'Send request',
   'app.sending': 'Sending request',
-  'app.footerTagline': 'deterministic fake data',
-  'app.footerLabel': 'API PLAYGROUND',
   'endpoints.label': 'API endpoint',
 
   'dataset.names':
@@ -268,10 +253,6 @@ export const PHRASES = {
   'response.unreachable': 'The API could not be reached. Check the base URL and that the server is running.',
   'response.requestFailed': 'Request failed',
 
-  'theme.label': 'Colours: {theme}. Press to change.',
-  'theme.system': 'match the system',
-  'theme.light': 'light',
-  'theme.dark': 'dark',
   'write.kept': 'The API keeps this write: later reads see it until the session is reset.',
   'preview.copySnippet': 'Copy {name}',
   'auth.heading': 'SIGN IN (FAKE AUTH)',

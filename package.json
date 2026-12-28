@@ -27,7 +27,7 @@
     "test:coverage": "pnpm --filter @johnmorrisdotca/rest-in-pieces test:coverage",
     "test:e2e": "playwright test",
     "typecheck": "pnpm -r typecheck",
-    "family:readme": "node scripts/family-readme.mjs",
+    "family:readme": "kazoku-family-readme",
     "site": "pnpm --dir apps/api site",
     "docs:site": "pnpm --dir apps/api docs:site && node scripts/copy-docs.mjs",
     "docs:check": "pnpm --dir apps/api docs:check",
@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.14",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
     "@playwright/test": "^1.63.0",
     "typescript": "^7.0.2"
   }

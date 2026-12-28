@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseLanguage, openMenu } from './header.helpers.ts';
 
 // The demo pages (demo/), as GitHub Pages serves them: the setup builder and the live reader of the static API.
 
@@ -48,7 +49,10 @@ test('the setup builder follows the way of running it, and a link rebuilds the s
   await page.goto('demo/builder.html?target=mswNode&session=true');
   await expect(page.getByTestId('code-stepCode')).toContainText("base: 'http://localhost/api', app: { session: true }");
   await expect(page.getByTestId('opt-network')).toBeHidden();
-  await page.getByLabel('Theme').selectOption('dark');
+  await openMenu(page);
+  await page.locator('kazoku-theme-switch button[data-v="dark"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.keyboard.press('Escape');
   await page.getByText('Docker', { exact: true }).click();
   await expect(page.getByTestId('code-stepRun')).toContainText('-e REST_IN_PIECES_SESSION=true');
   await page.getByText('Offline files', { exact: true }).click();
@@ -56,7 +60,7 @@ test('the setup builder follows the way of running it, and a link rebuilds the s
   await page.getByTestId('opt-table').fill('people');
   await expect(page.getByTestId('code-stepRun')).toContainText('--format sql --table people');
   await expect(page.getByTestId('code-stepRun')).toContainText('> records.sql');
-  await page.getByLabel('Language').selectOption('ja');
+  await chooseLanguage(page, 'ja');
   await expect(page.getByTestId('title')).toHaveText('セットアップビルダー');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await page.getByTestId('opt-count').fill('0');

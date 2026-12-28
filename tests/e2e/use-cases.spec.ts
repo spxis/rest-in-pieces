@@ -16,7 +16,7 @@ test('plays all eleven animations from real answers, in English, with no errors 
 }) => {
   const errors = watchErrors(page);
   await page.goto('/?view=use-cases&lang=en');
-  await expect(page.getByRole('heading', { level: 1, name: 'What it is for' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'What it is for' })).toBeVisible();
   await expect(page.locator('article.uc-card')).toHaveCount(11);
   for (const id of USE_CASE_IDS) await expect(page.getByTestId(`uc-${id}`)).toBeAttached();
   await playAll(page);
@@ -70,10 +70,10 @@ test('plays all eleven animations from real answers, in English, with no errors 
 test('says it in Japanese, with the same real data', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/?view=use-cases&lang=ja');
-  await expect(page.getByRole('heading', { level: 1, name: '使いどころ' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: '使いどころ' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await playAll(page);
-  await expect(page.getByTestId('uc-front-end').getByRole('heading', { level: 2 })).toHaveText(
+  await expect(page.getByTestId('uc-front-end').getByRole('heading', { level: 3 })).toHaveText(
     'バックエンドができる前にフロントエンドを作る',
   );
   await expect(page.getByTestId('uc-tally')).toContainText('件のリクエストが失敗しました');
@@ -135,7 +135,7 @@ for (const [language, width] of [
     expect(await sidewaysOverflow(page)).toBe(0);
     // No card, stage or code box pokes out of the window either, even where its own content scrolls.
     const poking = await page.evaluate((limit) => {
-      return [...document.querySelectorAll('.uc-card, .uc-stage, .uc-code, .uc-window, .topbar')]
+      return [...document.querySelectorAll('.uc-card, .uc-stage, .uc-code, .uc-window, header nav')]
         .filter((element) => element.getBoundingClientRect().right > limit + 0.5)
         .map((element) => element.className);
     }, width);
@@ -196,10 +196,10 @@ test('follows the colour scheme, light and dark', async ({ page }) => {
 
 test('is one click from the playground and back', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /Use cases/ }).click();
-  await expect(page).toHaveURL(/\?view=use-cases$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'What it is for' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to the playground' }).click();
+  await page.getByRole('tab', { name: 'Examples' }).click();
+  await expect(page).toHaveURL(/#examples$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'What it is for' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Try it' }).click();
   await expect(page.getByText('LOCAL API')).toBeVisible();
   await expect(page.getByTestId('request-snippet')).toBeVisible();
 });

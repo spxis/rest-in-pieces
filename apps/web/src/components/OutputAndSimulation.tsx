@@ -30,12 +30,11 @@ export function FormatPicker({
       </div>
       <fieldset className="format-fieldset">
         <legend className="sr-only">{say('format.legend')}</legend>
-        <div className="format-options">
+        <div className="fam-seg">
           {FORMATS.map((option) => (
             <button
               type="button"
               key={option}
-              className={value === option ? 'format-option active' : 'format-option'}
               aria-pressed={value === option}
               onClick={() => onChange({ format: option })}
             >

@@ -154,7 +154,7 @@ export function Stage({
         </span>
         <button
           type="button"
-          className="uc-replay"
+          className="fam-button uc-replay"
           onClick={scene.replay}
           aria-label={say('uc.replayLabel', { title })}
           data-testid={`uc-replay-${id}`}

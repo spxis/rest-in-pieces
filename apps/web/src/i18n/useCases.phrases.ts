@@ -1,11 +1,6 @@
 /** The words of the use cases page, in English. Japanese is in `useCases.ja.ts` under the same keys. */
 export const USE_CASE_PHRASES = {
-  'topbar.playground': 'Playground',
-  'topbar.playgroundTitle': 'Build and send any request',
-  'uc.nav': 'Use cases',
-  'uc.navTitle': 'Eleven jobs it does, each with its request and a live animation',
   'uc.documentTitle': 'Use cases · REST in Pieces',
-  'uc.eyebrow': 'USE CASES',
   'uc.title': 'What it is for',
   'uc.intro':
     'Eleven jobs REST in Pieces does, each with the request that does it, ready to copy, and a short animation. The animations are not recordings: each one sends the real requests shown beside it and draws what comes back.',
@@ -13,7 +8,6 @@ export const USE_CASE_PHRASES = {
   'uc.whereServer': 'These animations call the API at {base}.',
   'uc.baseNote':
     'The requests below are written for http://localhost:6800, where npx @johnmorrisdotca/rest-in-pieces serves.',
-  'uc.back': 'Back to the playground',
   'uc.jump': 'Jump to a use case',
   'uc.replay': 'Replay',
   'uc.replayLabel': 'Replay the animation: {title}',

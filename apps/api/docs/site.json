@@ -6,8 +6,13 @@
     "ja": "フロントエンドの開発やテスト向けに、シード値で再現できる関連データとREST APIの応答を作ります。"
   },
   "name": {
-    "en": "REST in Pieces",
-    "ja": "レスト・イン・ピーシーズ"
+    "en": "REST in Pieces puts a practice REST API together from pieces: datasets, delays, errors and formats.",
+    "ja": "REST in Piecesは、データ、遅延、エラー、出力形式を組み合わせて使う、練習用のREST APIです。"
+  },
+  "credits": {
+    "en": "Country data: Unicode CLDR, Wikidata, countries-list and Natural Earth. Postcodes: Japan Post, Geolonia, the Australian Bureau of Statistics, Ordnance Survey, Royal Mail, La Poste, INSEE and GeoNames. Made-up values: Faker.",
+    "ja": "国のデータ：Unicode CLDR、Wikidata、countries-list、Natural Earth。郵便番号：日本郵便、Geolonia、オーストラリア統計局、Ordnance Survey、Royal Mail、La Poste、INSEE、GeoNames。架空の値：Faker。",
+    "href": "https://github.com/spxis/rest-in-pieces/blob/main/NOTICE.md"
   },
   "entries": {
     ".": {

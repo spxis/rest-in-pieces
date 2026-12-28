@@ -1,9 +1,10 @@
 // Build the native Pages playground into the SDK's local documentation test directory.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { buildFamilyParts, copyFamilyCss } from '@johnmorrisdotca/kazoku-ui/family-style';
 import { publishThumbnails, thumbnailHead } from './family-thumbnail.mjs';
 
 /** What the family's card shows, for a reader who cannot see it (the README's top picture says the same). */
@@ -27,7 +28,8 @@ writeFileSync(
   readFileSync(index, 'utf8').replace('</head>', () => `  ${head}\n  </head>`),
 );
 publishThumbnails(api, pages);
+// The guides, the API reference and the demo pages load the family's stylesheet and header parts from the site's root.
+copyFamilyCss(pages);
+await buildFamilyParts(pages, api);
 rmSync(resolve(api, 'site'), { recursive: true, force: true });
 cpSync(pages, resolve(api, 'site'), { recursive: true });
-mkdirSync(resolve(api, 'demo'), { recursive: true });
-cpSync(resolve(repository, 'apps/web/public/family.css'), resolve(api, 'demo/family.css'));

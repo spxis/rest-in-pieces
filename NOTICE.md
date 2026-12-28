@@ -8,7 +8,7 @@ under their own terms, and keeps their notices with it.
 | File in the package | What it covers |
 | ------------------- | -------------- |
 | `dist/THIRD-PARTY-LICENSES.md` | Every package copied into the browser entries `dist/element.js` and `dist/element-define.js` and their chunks `dist/embed-*.js`, with the full text of its licence and notice files. Written by the build from what went into those files. |
-| `web/THIRD-PARTY-LICENSES.md` | The same for the playground in `web/`, which holds a copy of the API too: React, the icons, the fonts and the packages in the next table. |
+| `web/THIRD-PARTY-LICENSES.md` | The same for the playground in `web/`, which holds a copy of the API too: React, the icons and the packages in the next table. |
 | `node_modules/<package>/LICENSE` | The packages this one depends on and does not copy (`hono`, `zod`, `@faker-js/faker`, `yaml`, `fast-xml-parser`, `@johnmorrisdotca/kuni`, `@johnmorrisdotca/address-plus` and the rest of `dependencies`), installed with their own licence files. |
 
 ## Code copied into the browser entries and the playground
@@ -27,7 +27,6 @@ The browser entries and the playground are single bundles that run with no insta
 | [@johnmorrisdotca/kuni](https://github.com/johnmorrisdotca/kuni) (countries and subdivisions, with their data) | MIT; its data under the terms in the next section |
 | [react](https://github.com/facebook/react), react-dom and scheduler (the playground only) | MIT |
 | [lucide-react](https://github.com/lucide-icons/lucide) (the playground only) | ISC |
-| [@fontsource/ibm-plex-mono and @fontsource/space-grotesk](https://github.com/fontsource/font-files) (the playground only) | SIL Open Font License 1.1 |
 | [@johnmorrisdotca/address-plus](https://github.com/johnmorrisdotca/address-plus) (address reading and postcode data) | MIT; its data under the terms in the next section |
 
 ## Data, and the credit it asks for
@@ -58,8 +57,5 @@ credit lines below:
 
 Street and place names in `/addresses` come from Faker (MIT). Flags (Hata) and maps (Chizu) are optional
 peer dependencies and are not part of this package; each carries its own notices.
-
-The playground in `web/` uses the IBM Plex Mono and Space Grotesk fonts through Fontsource, under the SIL Open
-Font License 1.1, whose text is in `web/THIRD-PARTY-LICENSES.md`.
 
 Nothing in this package is under the ODbL, CC BY-SA or the GPL.

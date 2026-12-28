@@ -174,6 +174,7 @@ function drawOutput() {
     pre.append(code);
     pre.tabIndex = 0;
     const button = document.createElement('button');
+    button.className = 'fam-button';
     button.type = 'button';
     button.dataset.primary = 'true';
     button.dataset.say = 'copy';

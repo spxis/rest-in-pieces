@@ -48,3 +48,12 @@ curl 'http://localhost:6800/comments?limit=5&expand=post.user,user'  # two level
 - **And more that agrees.** Nobody comments on their own post. Review ratings gather around the product's own `rating`, and their words match their stars. A comment's `name` and `email` are its author's.
 - **Writes keep relations whole**, with the session on or off: see [Sessions](https://github.com/spxis/rest-in-pieces#sessions-keeping-writes). `POST /orders` takes `{ "userId": 3, "items": [{ "productId": 5, "quantity": 2 }] }` and works out the names, prices, totals, tax and dates itself; a `PATCH` of `orderStatus` moves `shippedAt` and `deliveredAt` on, and one without `items` keeps what was charged.
 - **Words.** Posts and comments are Faker's lorem in the locale's language, as JSONPlaceholder's are; todos and reviews are hand-written English; `ja` has hand-written Japanese for all four.
+
+## JSONPlaceholder
+
+What `/jsonplaceholder` answers beside JSONPlaceholder itself:
+
+- **Lists** are bare arrays as long as JSONPlaceholder's: 100 posts, 500 comments, 200 todos and 10 users; a filtered or nested list has every match, up to 1,000. `limit`, `page` and every other parameter still work, and `metadata=true` brings the envelope back.
+- **Users** carry JSONPlaceholder's `name`, `address` (`city` and `country`), `website` (on `example.org`) and `company` (its `name`) as objects, beside REST in Pieces' own fields.
+- **Writes** behave as they do on the ordinary routes: stateless by default, kept with the session on. A `DELETE` answers `204` where JSONPlaceholder answers `200 {}`.
+- **Not here:** `/albums` and `/photos`, which answer `404`. Post ids run past 100 and the text differs, since it is generated.

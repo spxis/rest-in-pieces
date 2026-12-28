@@ -428,7 +428,7 @@ export function UiPreview({
   const { say } = useSpeaker();
   const retryIn = useRetryCountdown(result);
   const retry = (wait = 0) => (
-    <button type="button" className="quiet-button" onClick={onRetry} disabled={sending || wait > 0}>
+    <button type="button" className="fam-button" onClick={onRetry} disabled={sending || wait > 0}>
       <RotateCw size={14} /> {wait > 0 ? say('ui.retryIn', { seconds: wait }) : say('response.retry')}
     </button>
   );
@@ -478,7 +478,7 @@ export function UiPreview({
           detail={message}
           tone="warning"
         >
-          <button type="button" className="quiet-button strong" onClick={onSignIn}>
+          <button type="button" className="fam-button" onClick={onSignIn}>
             <LogIn size={14} /> {say('ui.signInViewer')}
           </button>
         </State>

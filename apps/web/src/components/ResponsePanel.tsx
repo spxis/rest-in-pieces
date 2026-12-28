@@ -67,7 +67,7 @@ export function ResponsePanel({
       <div className="section-bar response-bar">
         <div className="section-title">
           <span className="step-number">02</span>
-          <h2>{say('response.title')}</h2>
+          <h3>{say('response.title')}</h3>
         </div>
         {result && (
           <span
@@ -89,43 +89,19 @@ export function ResponsePanel({
             {total !== null && <span>{say('response.total', { count: total.toLocaleString() })}</span>}
             <span>{result.contentType}</span>
           </div>
-          <div className="response-tabs" role="tablist" aria-label={say('response.views')}>
-            <button
-              type="button"
-              className={active === 'preview' ? 'active' : ''}
-              onClick={() => setTab('preview')}
-              role="tab"
-              aria-selected={active === 'preview'}
-            >
+          <div className="fam-tabs response-tabs" role="tablist" aria-label={say('response.views')}>
+            <button type="button" onClick={() => setTab('preview')} role="tab" aria-selected={active === 'preview'}>
               {say('response.preview')}
             </button>
             {rows && (
-              <button
-                type="button"
-                className={active === 'table' ? 'active' : ''}
-                onClick={() => setTab('table')}
-                role="tab"
-                aria-selected={active === 'table'}
-              >
+              <button type="button" onClick={() => setTab('table')} role="tab" aria-selected={active === 'table'}>
                 {say('response.table')} <small>{rows.length}</small>
               </button>
             )}
-            <button
-              type="button"
-              className={active === 'body' ? 'active' : ''}
-              onClick={() => setTab('body')}
-              role="tab"
-              aria-selected={active === 'body'}
-            >
+            <button type="button" onClick={() => setTab('body')} role="tab" aria-selected={active === 'body'}>
               {say('response.body')}
             </button>
-            <button
-              type="button"
-              className={active === 'headers' ? 'active' : ''}
-              onClick={() => setTab('headers')}
-              role="tab"
-              aria-selected={active === 'headers'}
-            >
+            <button type="button" onClick={() => setTab('headers')} role="tab" aria-selected={active === 'headers'}>
               {say('response.headers')} <small>{result.headers.length}</small>
             </button>
           </div>
@@ -159,6 +135,7 @@ export function ResponsePanel({
               <div className="pager">
                 <button
                   type="button"
+                  className="fam-button"
                   aria-label={say('response.previous')}
                   disabled={pager.offset === 0 || sending}
                   onClick={() => pager.onPage(Math.max(0, pager.offset - pager.limit))}
@@ -168,6 +145,7 @@ export function ResponsePanel({
                 <span>{say('response.page', { page, pages })}</span>
                 <button
                   type="button"
+                  className="fam-button"
                   aria-label={say('response.next')}
                   disabled={pager.offset + pager.limit >= total || sending}
                   onClick={() => pager.onPage(pager.offset + pager.limit)}
@@ -188,6 +166,7 @@ export function ResponsePanel({
                   return (
                     <button
                       type="button"
+                      className="fam-button"
                       key={format}
                       disabled={!file}
                       title={file ? say('response.downloadAs', { file: file.filename }) : say('response.downloadNone')}
@@ -198,7 +177,12 @@ export function ResponsePanel({
                   );
                 })}
               </fieldset>
-              <button type="button" onClick={() => onCopy(result.raw, 'body')} title={say('response.copyBodyTitle')}>
+              <button
+                type="button"
+                className="fam-button"
+                onClick={() => onCopy(result.raw, 'body')}
+                title={say('response.copyBodyTitle')}
+              >
                 {copied === 'body' ? <Check size={14} /> : <Copy size={14} />}{' '}
                 {copied === 'body' ? say('common.copied') : say('response.copyBody')}
               </button>
@@ -211,7 +195,7 @@ export function ResponsePanel({
           <h3>{say(error ? 'response.failed' : sending ? 'response.waiting' : 'response.ready')}</h3>
           <p>{errorText || say('response.readyHint')}</p>
           {error ? (
-            <button type="button" className="quiet-button retry-button" onClick={onRetry}>
+            <button type="button" className="fam-button" onClick={onRetry}>
               <Send size={14} /> {say('response.retry')}
             </button>
           ) : (

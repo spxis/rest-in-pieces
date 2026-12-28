@@ -53,7 +53,7 @@ export function RequestPreview({
   const button = (key: string, label: string, value: string | null, icon = <Copy size={14} />) => (
     <button
       type="button"
-      className="quiet-button"
+      className="fam-button"
       onClick={() => (value === null ? onShare() : onCopy(value, key))}
       title={label}
     >
@@ -65,14 +65,13 @@ export function RequestPreview({
   return (
     <div className="request-preview">
       <div className="preview-heading">
-        <div className="snippet-tabs" role="tablist" aria-label={say('preview.snippets')}>
+        <div className="fam-tabs snippet-tabs" role="tablist" aria-label={say('preview.snippets')}>
           {[...SNIPPET_KINDS, ...(cli === null ? [] : (['cli'] as const))].map((option) => (
             <button
               type="button"
               key={option}
               role="tab"
               aria-selected={view === option}
-              className={view === option ? 'active' : ''}
               onClick={() => setView(option)}
             >
               {option === 'url' ? say('preview.url') : option === 'cli' ? 'CLI' : SNIPPET_LABELS[option]}

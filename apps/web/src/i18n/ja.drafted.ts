@@ -7,29 +7,12 @@ import { USE_CASE_JA } from './useCases.ja.ts';
  * Technical terms developers use as-is (offset, limit, curl, fetch, Retry-After) stay in Roman letters.
  */
 export const JA_DRAFTED: Record<PhraseKey, { text: string; back: string }> = {
-  'topbar.embed': { text: '埋め込みを作る', back: 'Build an embed' },
-  'topbar.home': { text: 'REST in Pieces ホーム', back: 'REST in Pieces home' },
   'topbar.local': { text: 'ローカル API', back: 'Local API' },
   'topbar.remote': { text: 'リモート API', back: 'Remote API' },
   'topbar.inBrowser': { text: 'ブラウザー内 API', back: 'In-browser API' },
   'topbar.invalid': { text: '無効な URL', back: 'Invalid URL' },
   'topbar.offline': { text: '接続不可', back: 'Unreachable' },
   'topbar.docs': { text: 'API ドキュメント', back: 'API documentation' },
-  'topbar.reference': { text: 'ドキュメント', back: 'Documentation' },
-  'topbar.referenceTitle': { text: 'SDKの参照とガイド', back: 'SDK reference and guides' },
-  'topbar.links': { text: 'プロジェクトのリンク', back: 'Project links' },
-  'topbar.fixtures': { text: 'フィクスチャ', back: 'Fixtures' },
-  'topbar.fixturesTitle': {
-    text: 'どこからでも取得できる、作成済みの JSON・CSV レスポンス',
-    back: 'Pre-made JSON and CSV responses you can fetch from anywhere',
-  },
-  'topbar.staticApi': { text: '静的 API', back: 'Static API' },
-  'topbar.staticApiTitle': {
-    text: 'インストールも API キーも不要。どこからでも取得できる、固定パスの JSON ファイル',
-    back: 'JSON files at fixed paths that you can fetch from anywhere, with no install and no API key needed',
-  },
-  'topbar.npmTitle': { text: 'npm の rest-in-pieces パッケージ', back: 'The rest-in-pieces package on npm' },
-  'topbar.repoTitle': { text: 'GitHub のソースコード', back: 'Source code on GitHub' },
   'topbar.version': { text: 'バージョン {version}', back: 'Version {version}' },
   'topbar.versionCommit': {
     text: 'バージョン {version}（コミット {commit} からビルド）',
@@ -91,9 +74,7 @@ export const JA_DRAFTED: Record<PhraseKey, { text: string; back: string }> = {
     text: 'ログが 1 行ずつ届きます。ログレベル、サービス名、ときどきエラーが含まれます。',
     back: 'Log lines arrive one by one. They include log levels, service names and an occasional error.',
   },
-  'language.label': { text: '言語', back: 'Language' },
 
-  'app.eyebrow': { text: '開発者ツール', back: 'Developer tool' },
   'app.title': { text: 'API プレイグラウンド', back: 'API playground' },
   'app.intro': {
     text: 'リクエストを組み立てて、返ってくる内容をそのまま確認。',
@@ -104,8 +85,6 @@ export const JA_DRAFTED: Record<PhraseKey, { text: string; back: string }> = {
   'app.build': { text: 'リクエストを組み立てる', back: 'Build the request' },
   'app.send': { text: 'リクエストを送信', back: 'Send the request' },
   'app.sending': { text: '送信中', back: 'Sending' },
-  'app.footerTagline': { text: '再現できるダミーデータ', back: 'Dummy data you can reproduce' },
-  'app.footerLabel': { text: 'API プレイグラウンド', back: 'API playground' },
   'endpoints.label': { text: 'API エンドポイント', back: 'API endpoint' },
 
   'dataset.names': {
@@ -385,13 +364,6 @@ export const JA_DRAFTED: Record<PhraseKey, { text: string; back: string }> = {
   },
   'response.requestFailed': { text: 'リクエストに失敗しました', back: 'The request failed' },
 
-  'theme.label': {
-    text: '配色：{theme}。押すと切り替わります。',
-    back: 'Colour scheme: {theme}. Pressing it switches.',
-  },
-  'theme.system': { text: 'システムに合わせる', back: 'match the system' },
-  'theme.light': { text: 'ライト', back: 'light' },
-  'theme.dark': { text: 'ダーク', back: 'dark' },
   'write.kept': {
     text: 'この書き込みは API に保持されます。セッションをリセットするまで、後の読み込みに反映されます。',
     back: 'This write is kept by the API. Until you reset the session, it is reflected in later reads.',

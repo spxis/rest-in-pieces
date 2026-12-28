@@ -1,17 +1,35 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 4321274,
-      "gzip": 1206677
+      "minified": 2486244,
+      "gzip": 704434,
+      "chunks": {
+        "count": 417,
+        "minified": 1813573,
+        "gzip": 670906,
+        "largestGzip": 88559
+      }
     },
     "./core": {
-      "minified": 4245189,
-      "gzip": 1183814
+      "minified": 2411522,
+      "gzip": 679847,
+      "chunks": {
+        "count": 417,
+        "minified": 1813317,
+        "gzip": 670833,
+        "largestGzip": 88559
+      }
     },
     "./browser": {
-      "minified": 4260124,
-      "gzip": 1190620
+      "minified": 862,
+      "gzip": 528,
+      "chunks": {
+        "count": 418,
+        "minified": 4224839,
+        "gzip": 1350680,
+        "largestGzip": 679847
+      }
     },
     "./cursor": {
       "minified": 1122,
@@ -26,24 +44,48 @@
       "gzip": 807
     },
     "./mock": {
-      "minified": 1794880,
-      "gzip": 517537
+      "minified": 1796110,
+      "gzip": 517573
     },
     "./msw": {
-      "minified": 4259963,
-      "gzip": 1190567
+      "minified": 702,
+      "gzip": 472,
+      "chunks": {
+        "count": 418,
+        "minified": 4224839,
+        "gzip": 1350680,
+        "largestGzip": 679847
+      }
     },
     "./vite": {
-      "minified": 4344998,
-      "gzip": 1216361
+      "minified": 21169,
+      "gzip": 7941,
+      "chunks": {
+        "count": 418,
+        "minified": 4290464,
+        "gzip": 1370252,
+        "largestGzip": 699346
+      }
     },
     "./element": {
-      "minified": 4267161,
-      "gzip": 1192924
+      "minified": 7723,
+      "gzip": 2993,
+      "chunks": {
+        "count": 418,
+        "minified": 4224839,
+        "gzip": 1350680,
+        "largestGzip": 679847
+      }
     },
     "./element/define": {
-      "minified": 4267167,
-      "gzip": 1192935
+      "minified": 7727,
+      "gzip": 2997,
+      "chunks": {
+        "count": 418,
+        "minified": 4224839,
+        "gzip": 1350680,
+        "largestGzip": 679847
+      }
     }
   }
 }

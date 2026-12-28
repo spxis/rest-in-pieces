@@ -62,11 +62,11 @@ describe('the use cases page', () => {
 
   it('draws eleven cases, each with a heading, a stage and copyable code', () => {
     page();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('What it is for');
+    expect(screen.getAllByRole('heading', { level: 2 })[0]?.textContent).toBe('What it is for');
     expect(screen.getAllByRole('article')).toHaveLength(11);
     for (const useCase of USE_CASES) {
       const card = screen.getByTestId(`uc-${useCase.id}`);
-      expect(within(card).getByRole('heading', { level: 2 })).toBeTruthy();
+      expect(within(card).getAllByRole('heading', { level: 3 })[0]?.id).toBe(`uc-title-${useCase.id}`);
       expect(within(card).getByTestId(`uc-stage-${useCase.id}`)).toBeTruthy();
       expect(within(card).getAllByRole('button', { name: /^Copy / }).length).toBeGreaterThan(0);
     }
@@ -118,7 +118,7 @@ describe('the use cases page', () => {
 
   it('says it all in Japanese too', async () => {
     page('ja');
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('使いどころ');
+    expect(screen.getAllByRole('heading', { level: 2 })[0]?.textContent).toBe('使いどころ');
     expect(screen.getAllByRole('button', { name: /をコピー$/ }).length).toBeGreaterThan(0);
     await done();
     expect(document.title).toBe('ユースケース · REST in Pieces');
